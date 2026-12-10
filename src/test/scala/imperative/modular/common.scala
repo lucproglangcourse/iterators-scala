@@ -8,10 +8,9 @@ trait OutputToBuffer extends Observer:
   override def update(result: Result) = buffer.append(result)
 end OutputToBuffer
 
-/**
- * An Observer mixin for trace-based testing of interactive behaviors.
- * Also depends on a Task implementation whose run method it refines (decorates).
- */
+/** An Observer mixin for trace-based testing of interactive behaviors. Also depends on a Task
+  * implementation whose run method it refines (decorates).
+  */
 trait Tracing extends TaskFactory with Observer:
 
   enum TraceEvent derives CanEqual:
@@ -22,19 +21,20 @@ trait Tracing extends TaskFactory with Observer:
 
   val trace = Buffer.empty[TraceEvent]
 
-  /** Instruments the input such that accessing each item appends the corresponding event to the trace. */
+  /** Instruments the input such that accessing each item appends the corresponding event to the
+    * trace.
+    */
   protected def traced(input: Iterator[Input]) = input.map: s =>
-     trace.append(InputEvent(s))
-     s 
+    trace.append(InputEvent(s))
+    s
 
   /** Adds an update to the trace. */
   override def update(result: Result) = trace.append(OutputEvent(result))
 
-  /**
-   * Invokes the original run method on the instrumented input.
-   * `abstract override` lets us refine (decorate) a run method that is still abstract
-   * as we are defining this trait but will be available later from a Task implementation such as `CountItems`.
-   */
+  /** Invokes the original run method on the instrumented input. `abstract override` lets us refine
+    * (decorate) a run method that is still abstract as we are defining this trait but will be
+    * available later from a Task implementation such as `CountItems`.
+    */
   abstract override def create(args: Seq[String], input: Iterator[Input]) =
     super.create(args, traced(input))
 

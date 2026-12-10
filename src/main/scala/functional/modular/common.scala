@@ -1,9 +1,8 @@
 package functional.modular
 
-/**
- * Provides a reusable method for invoking a task with stdin and stdout.
- * Depends on a suitable task (run method) that transforms an input stream to an output stream.
- */
+/** Provides a reusable method for invoking a task with stdin and stdout. Depends on a suitable task
+  * (run method) that transforms an input stream to an output stream.
+  */
 
 /** A transformation of an input stream to a result stream. */
 type Task[-Input, +Result] = (Iterator[Input], Array[String]) => Iterator[Result]

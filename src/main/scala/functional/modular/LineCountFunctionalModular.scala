@@ -4,8 +4,7 @@ package functional.modular
 object LineCountFunctionalModular:
 
   def run(lines: Iterator[String], args: Array[String] = Array.empty): Iterator[(Int, String)] =
-    if args.length > 0 then
-      sys.process.stderr.println("args: " + args.toSeq)
+    if args.length > 0 then sys.process.stderr.println("args: " + args.toSeq)
     val counts = Iterator.from(1)
     counts.zip(lines)
 

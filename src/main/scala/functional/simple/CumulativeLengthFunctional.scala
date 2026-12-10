@@ -1,6 +1,7 @@
 package functional.simple
 
-/** Reads lines and prints cumulative length of all lines so far along with most recent line itself. */
+/** Reads lines and prints cumulative length of all lines so far along with most recent line itself.
+  */
 object CumulativeLengthFunctional:
   def main(args: Array[String]): Unit =
     val lines = scala.io.Source.stdin.getLines()
@@ -11,8 +12,8 @@ object CumulativeLengthFunctional:
 
     results
       // terminate on I/O error such as SIGPIPE
-      .takeWhile: _ => 
+      .takeWhile: _ =>
         !scala.sys.process.stdout.checkError()
-      .foreach: r => 
+      .foreach: r =>
         println(r)
 end CumulativeLengthFunctional

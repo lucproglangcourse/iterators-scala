@@ -1,6 +1,6 @@
 package benchmark
 
-import imperative.modular.{ AccumulateLength, Observer }
+import imperative.modular.{AccumulateLength, Observer}
 import org.openjdk.jmh.annotations.Benchmark
 
 class BenchmarkCumulativeLengthImperative extends Inputs:
