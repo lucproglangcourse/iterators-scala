@@ -10,7 +10,7 @@ object LineCountFunctional:
 
     results
       // terminate on I/O error such as SIGPIPE
-      .takeWhile: r => 
+      .takeWhile: _ =>
         !scala.sys.process.stdout.checkError()
       .foreach: r => 
         println(r)
