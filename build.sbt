@@ -2,7 +2,7 @@ name := "iterators-scala"
 
 version := "0.4"
 
-libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.20" % Test
+libraryDependencies += "org.scalameta" %% "munit" % "1.2.4" % Test
 
 logBuffered := false
 
